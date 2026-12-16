@@ -7,7 +7,7 @@ import { DECISION_IDS, DECISIONS, type DecisionId } from "@/core/decisions";
 import type { Conflict } from "@/core/conflicts";
 import type { Doc } from "@/core/compile";
 import type { Reply, ThreadAnalysis } from "@/core/thread";
-import { Button, Chip, type Tone } from "./ui";
+import { Button, Chip, type Tone, ScriptNote } from "./ui";
 
 const MAX_REPLIES = 10;
 const MAX_CHARS = 6000;
@@ -61,6 +61,7 @@ export function RepliesPane({ analysis, replies, askedNow, onAdd, onRemove, onMa
           className="ruled mt-1 w-full resize-y rounded-md border border-line focus:outline-none"
         />
       </label>
+      <ScriptNote text={draft} />
       <div className="flex flex-wrap items-center gap-3">
         <Button
           variant="primary"
@@ -250,6 +251,7 @@ export function ChangesPane({ analysis, frozen, onFreeze, message, onMessage, on
           className="ruled mt-1 w-full resize-y rounded-md border border-line focus:outline-none"
         />
       </label>
+      <ScriptNote text={message} />
       {!report && <p className="rounded-md border border-dashed border-line px-3 py-4 text-[13px] text-mute">Paste a message to see what it changes.</p>}
       {report && (
         <div className="space-y-3" data-testid="change-report">

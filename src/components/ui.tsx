@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { unreadableScript } from "@/core/text";
 import type { GateResult } from "@/core/verify";
 
 export type Tone = "ok" | "warn" | "bad" | "neutral";
@@ -34,6 +35,16 @@ export function Button({
         ? "text-mute hover:bg-wash hover:text-ink"
         : "border border-line bg-paper text-ink hover:bg-wash";
   return <button type="button" className={`${base} ${look} ${className}`} {...rest} />;
+}
+
+/** Shown under a client text box: without it, a message in Hindi script just looks empty. */
+export function ScriptNote({ text }: { text: string }) {
+  if (!unreadableScript(text)) return null;
+  return (
+    <p className="rounded-md bg-warn-wash px-3 py-2 text-[13px]" role="status" data-testid="script-note">
+      Part of this is in a script the app cannot read, such as Hindi or Marathi letters. It reads English and Hinglish typed in English letters, so check that part yourself.
+    </p>
+  );
 }
 
 /** A textarea that grows with its content, so edited lines never hide text. */

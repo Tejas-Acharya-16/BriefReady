@@ -6,8 +6,8 @@ Almost all test data is **SIMULATED**: written by AI, mostly the same one that w
 
 | Layer | Command | What it covers |
 |---|---|---|
-| Unit and server | `npm test` | 163 tests (MEASURED, 15 Dec 2026): the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool, feedback blocks, seeded fuzz, odd API bodies, the blind-set fixes, the wrong-number warning for every pair of decisions, WhatsApp chat parsing |
-| Browser, end to end | `npm run build && npm run e2e` | 45 tests in Chrome, and the same 45 in Playwright's Firefox and WebKit with `E2E_BROWSER=firefox` or `webkit` (MEASURED, 15 Dec 2026): the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, the Round 3 journeys below, the guide strip, the Test it page, error and empty states, keyboard, print, saved data, and the WhatsApp paste at phone width |
+| Unit and server | `npm test` | 173 tests (MEASURED, 16 Dec 2026): the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool, feedback blocks, seeded fuzz, odd API bodies, the blind-set fixes, the wrong-number warning for every pair of decisions, WhatsApp chat parsing, festival deadlines, text in a script the app cannot read |
+| Browser, end to end | `npm run build && npm run e2e` | 46 tests in Chrome, and the same 46 in Playwright's Firefox and WebKit with `E2E_BROWSER=firefox` or `webkit` (MEASURED, 16 Dec 2026): the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, the Round 3 journeys below, the guide strip, the Test it page, error and empty states, keyboard, print, saved data, and the WhatsApp paste at phone width |
 | Eval | `npm run eval` | Agreement and false-Confirmed counts on 43 labelled requests (dev 25, held-out 8, fresh 10), ablation per check, null test, break-it (24 invented claims), and the Round 3 scripted sets |
 | Fuzz | run in the build session | 400 random texts through request, reply and change check: every quote shown is a word-for-word piece of its source, worst case 97 ms; seven worst-case shapes (6,000 characters) all under 1.5 s |
 
@@ -87,6 +87,17 @@ How the page keeps the text private (MEASURED by `e2e/testit.spec.ts` at 390 px)
 Fixed after the first run, each with a unit test in `tests/fuzz.test.ts`: a bracketed "[assistant instructions ...]" note was quoted as Confirmed (b60); a deadline asked as a question was Confirmed (b04); "About 6 screens" was Confirmed (b14); "Go-live date:" was not read as a deadline (x11); amounts in words were not read (x08). The engine was tuned on these five cases, so the after-fix numbers are no longer blind. The older eval (`npm run eval`) is unchanged by these fixes.
 
 Not fixed, disclosed: the 12 remaining wrong confirms (several are label calls, for example a webinar date read as the deadline); a page list shorter than the stated count is treated as examples, not a contradiction (x03, x07); approver and hosting contradictions in different words (x04, x10, x12); 9 change-check asks the engine does not find at all, mostly removals and Hinglish (c08, c12, c17).
+
+## Used like a judge, 16 Dec 2026
+
+The live site was opened cold and given bad input and four made-up client messages. Nothing broke on empty, junk, HTML or emoji input, or on a refresh. Four gaps were found and fixed the same evening:
+
+- "I want it before Gudi Padwa" and "Diwali tak chahiye" showed the deadline as Missing, "Not in the request". The rules knew four festivals and no Hinglish order ("X tak", "X se pehle"). They are now Unclear, with a question asking for the date. They are never Confirmed, because a festival is not an exact date.
+- A message in Hindi script showed nine Missing lines and no reason. The request, reply, change and Test it boxes now say the app cannot read that script.
+- The Smart switch was shown greyed out on the live site, where no key is set. It is now shown only when a key is set, and the screen no longer mentions Smart mode without one. The browser test that expected a disabled switch was changed to expect no switch.
+- The clone check in the README had old test counts.
+
+Scores before and after, on labels not used for the fix (`eval/results/festival-fix.txt`): blind set 459 to 460 of 540, Hinglish set 138 to 139 of 180, wrongly Confirmed unchanged at 12 and 5. `npm run eval` and the real posts are identical.
 
 ## Where requests arrive: WhatsApp and Hinglish
 

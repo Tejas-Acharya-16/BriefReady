@@ -48,7 +48,7 @@ agreed brief + new message -> claims + clauses -> change-request check
 - Nine decisions are tracked: what is built, pages, features, content owner, look and feel, deadline, what "done" means, approver, budget and limits.
 - A proposer (rules or model) can only *propose* a line with a quote. Plain code decides what survives (G1 the quote is word for word in the text, G2 wording is concrete, G3 numbers and dates were written by the client, G4 the quote is about this decision). A brief line always shows the client's quote, never the proposer's wording.
 - A reply never silently replaces a Confirmed line. Contradictions are flagged, and every quote shown is cut from the client's own text.
-- **Rules-only mode** runs entirely in the browser with no network call. **Smart mode** adds an AI model as a second proposer when a key is set on the server; its output goes through the same four checks. If it fails, the app falls back to rules-only and says so on screen. The live site currently runs rules-only (no key set).
+- **Rules-only mode** runs entirely in the browser with no network call. **Smart mode** adds an AI model as a second proposer when a key is set on the server; its output goes through the same four checks. If it fails, the app falls back to rules-only and says so on screen. The live site currently runs rules-only (no key set), so it does not show a Smart switch.
 - No database, no accounts, no analytics, no cookies. The server stores nothing and does not log request text. The browser keeps your work in `localStorage` only.
 
 The parts of this idea already exist elsewhere; `docs/WHY_DIFFERENT.md` lists the closest tools, what is not new, and what we cannot claim.
@@ -57,7 +57,7 @@ More: `ARCHITECTURE.md`, `TESTING.md`, `ROADMAP.md`, `DISCLOSURE.md`.
 
 ## Run it from a clone
 
-Checked by doing it (MEASURED, 15 Dec 2026, Windows 11, Node 24): a fresh `git clone` of `r3-final`, `npm install` (21 s), then 119 unit tests passed, typecheck clean, build passed, 41 browser tests passed, eval matched, and `npm run dev` served the app.
+Checked by doing it (MEASURED, 16 Dec 2026, Windows 11, Node 24): a fresh `git clone` at commit `c7a7450`, `npm install` (21 s), then 173 unit tests passed, typecheck clean, build passed, 46 browser tests passed, eval matched, and `npm run dev` served the app.
 
 ```bash
 git clone https://github.com/Tejas-Acharya-16/BriefReady.git
@@ -93,4 +93,4 @@ See `/assurance`, `TESTING.md` and `DISCLOSURE.md`. In short: almost all test da
 
 ## Known limits
 
-English and Roman-script Hinglish only. Requests and replies up to 6,000 characters. Conflict and change checks read dates, amounts, page counts, named approvers, platforms and plain counts, and skip anything softer (milestones, ranges, "up to"), so they can miss a contradiction but are built not to invent one. Browser storage is per browser; nothing syncs between devices.
+English and Roman-script Hinglish only; text in another script gets a note on screen saying it was not read. Requests and replies up to 6,000 characters. Conflict and change checks read dates, amounts, page counts, named approvers, platforms and plain counts, and skip anything softer (milestones, ranges, "up to"), so they can miss a contradiction but are built not to invent one. Browser storage is per browser; nothing syncs between devices.

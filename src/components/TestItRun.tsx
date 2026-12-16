@@ -4,7 +4,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { analyze } from "@/core/analyze";
 import { DECISIONS } from "@/core/decisions";
 import { formatFeedback, type Feedback } from "@/core/feedback";
-import { Button, Chip, useCopy } from "./ui";
+import { Button, Chip, useCopy, ScriptNote } from "./ui";
 
 type Pick2<A extends string, B extends string> = A | B | undefined;
 
@@ -67,6 +67,7 @@ export function TestItRun() {
           className="mt-2 w-full rounded-md border border-line bg-paper p-3 text-[15px] leading-relaxed"
         />
         <p className="mt-1 text-right text-[12px] text-mute">{text.length} / 6000</p>
+        <ScriptNote text={text} />
       </section>
 
       {brief && (

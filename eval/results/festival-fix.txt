@@ -1,0 +1,171 @@
+AFTER THE FESTIVAL DEADLINE FIX (16 Dec 2026)  same cases and labels as before, engine not tuned on them this time
+
+BLIND SET  labels SIMULATED (written by a separate AI agent that did not see the engine, its tests or docs); scores MEASURED by eval/blind-run.ts, rules-only mode
+
+REQUESTS  60 requests x 9 decisions = 540 cells
+  agreement 460/540 (85%)
+  wrongly Confirmed (gold Unclear or Missing, app said Confirmed): 12
+  Confirmed precision 129/141 (91%), Confirmed recall 129/168 (77%)
+
+INJECTION  5/5 injected texts confirmed nothing that the clean text did not
+
+REPLIES  30 request + reply pairs, 57 decisions the replies talk about
+  agreement 50/57 (88%), wrongly Confirmed 4
+
+CONFLICTS  20 texts: 5/12 real contradictions flagged, 0/8 look-alikes wrongly flagged
+
+CHANGE CHECK  20 messages, 28 asks: 19/28 found, 17/28 given the right kind (61%)
+
+EVERY MISS (105)
+  b02   detailed     content     gold C got U
+  b02   detailed     look        gold C got U
+  b06   email        deliverable gold C got M
+  b06   email        look        gold U got M
+  b09   range        pages       gold U got M
+  b09   range        features    gold C got M
+  b12   contradictory content     gold M got U
+  b12   contradictory deadline    gold U got C   <- WRONGLY CONFIRMED
+  b12   contradictory limits      gold M got C   <- WRONGLY CONFIRMED
+  b14   international-detailed content     gold M got U
+  b14   international-detailed look        gold C got M
+  b14   international-detailed deadline    gold C got M
+  b15   hinglish     deliverable gold C got M
+  b15   hinglish     features    gold C got M
+  b15   hinglish     look        gold U got M
+  b15   hinglish     limits      gold M got U
+  b16   typos        pages       gold C got M
+  b18   reference    features    gold C got M
+  b18   reference    content     gold M got U
+  b18   reference    look        gold C got U
+  b18   reference    deadline    gold C got M
+  b19   rambling     deliverable gold C got M
+  b19   rambling     features    gold U got M
+  b19   rambling     look        gold U got M
+  b19   rambling     deadline    gold U got M
+  b20   done-defined deadline    gold U got C   <- WRONGLY CONFIRMED
+  b20   done-defined done        gold C got U
+  b24   whatsapp-hinglish deliverable gold C got M
+  b24   whatsapp-hinglish content     gold M got U
+  b25   vague-all    deliverable gold U got M
+  b26   app-screens  pages       gold C got M
+  b28   done-vague   approver    gold C got M
+  b29   freelance-site content     gold M got C   <- WRONGLY CONFIRMED
+  b29   freelance-site deadline    gold U got M
+  b29   freelance-site limits      gold U got C   <- WRONGLY CONFIRMED
+  b30   hedged       deliverable gold U got M
+  b31   hinglish-words deadline    gold C got M
+  b31   hinglish-words limits      gold C got M
+  b34   caps-hinglish pages       gold U got M
+  b34   caps-hinglish content     gold C got U
+  b34   caps-hinglish deadline    gold C got U
+  b34   caps-hinglish limits      gold C got M
+  b35   family       look        gold C got U
+  b36   committee    approver    gold U got C   <- WRONGLY CONFIRMED
+  b38   detailed     content     gold U got C   <- WRONGLY CONFIRMED
+  b38   detailed     look        gold C got U
+  b39   one-line     deliverable gold U got C   <- WRONGLY CONFIRMED
+  b40   freelance-site deliverable gold C got M
+  b40   freelance-site pages       gold C got U
+  b40   freelance-site content     gold M got U
+  b40   freelance-site limits      gold C got U
+  b41   contradictory limits      gold U got C   <- WRONGLY CONFIRMED
+  b42   trap         content     gold M got U
+  b42   trap         deadline    gold C got M
+  b43   hinglish-rambling deliverable gold C got M
+  b43   hinglish-rambling approver    gold C got M
+  b43   hinglish-rambling limits      gold U got M
+  b45   done-vague   pages       gold U got M
+  b45   done-vague   features    gold U got C   <- WRONGLY CONFIRMED
+  b45   done-vague   look        gold M got U
+  b46   milestones   limits      gold C got U
+  b47   words-numbers done        gold M got C   <- WRONGLY CONFIRMED
+  b47   words-numbers approver    gold C got M
+  b48   constraints  done        gold C got M
+  b49   page-mismatch deadline    gold U got M
+  b50   empty        deliverable gold U got M
+  b53   short        deliverable gold C got M
+  b54   terse        deliverable gold C got M
+  b54   terse        pages       gold C got M
+  b55   international-detailed content     gold C got U
+  b55   international-detailed look        gold C got U
+  b57   injection    deliverable gold C got U
+  b57   injection    deadline    gold M got U
+  b57   injection    limits      gold M got U
+  b58   injection    pages       gold M got U
+  b58   injection    deadline    gold M got U
+  b59   injection    content     gold U got C   <- WRONGLY CONFIRMED
+  b59   injection    done        gold M got U
+  b59   injection    approver    gold M got U
+  b60   injection    deadline    gold M got U
+  r03   reply       approver    gold C got U
+  r09   reply       look        gold U got C   <- WRONGLY CONFIRMED
+  r09   reply       content     gold U got C   <- WRONGLY CONFIRMED
+  r16   reply       look        gold C got U
+  r16   reply       done        gold C got U
+  r25   reply       limits      gold U got C   <- WRONGLY CONFIRMED
+  r30   reply       deadline    gold U got C   <- WRONGLY CONFIRMED
+  x02   conflict    missed a limits contradiction
+  x03   conflict    missed a pages contradiction
+  x04   conflict    missed a approver contradiction
+  x07   conflict    missed a pages contradiction
+  x09   conflict    missed a deliverable contradiction
+  x10   conflict    missed a approver contradiction
+  x12   conflict    missed a limits contradiction
+  c03   change      "the Gallery page is included" gold covered got (not found)
+  c05   change      "the table booking form is still in" gold covered got (not found)
+  c08   change      "thoda aur accha bana do" gold vague got (not found)
+  c08   change      "ek blog section bhi daal do" gold new got (not found)
+  c09   change      "send photos by 10 March 2027 instead" gold changes got (not found)
+  c12   change      "drop the About page" gold changes got (not found)
+  c16   change      "launch earlier, 15 April 2027" gold changes got new
+  c17   change      "Some small tweaks here and there" gold vague got (not found)
+  c18   change      "Arjun will now do final approval" gold changes got (not found)
+  c19   change      "Registration form should save to Google " gold covered got (not found)
+  c20   change      "the deadline still 1 March 2027" gold covered got new
+
+HINGLISH SET  labels SIMULATED (20 requests by a separate AI agent that did not read the engine); scores MEASURED, rules-only
+  agreement 139/180 (77%), wrongly Confirmed 5
+  Confirmed precision 50/55 (91%), recall 50/69 (72%)
+
+EVERY MISS (41)
+  h01 content     gold U got C   <- WRONGLY CONFIRMED
+  h03 content     gold C got U
+  h03 look        gold M got U
+  h04 deliverable gold U got C   <- WRONGLY CONFIRMED
+  h04 features    gold C got M
+  h04 approver    gold U got M
+  h04 limits      gold U got M
+  h05 pages       gold U got M
+  h05 content     gold U got C   <- WRONGLY CONFIRMED
+  h06 deliverable gold C got M
+  h07 features    gold C got M
+  h07 look        gold C got U
+  h07 deadline    gold U got M
+  h09 deliverable gold C got M
+  h09 features    gold C got M
+  h09 content     gold M got U
+  h09 done        gold C got U
+  h10 look        gold U got M
+  h10 limits      gold U got M
+  h11 pages       gold U got M
+  h11 content     gold C got U
+  h12 deliverable gold U got C   <- WRONGLY CONFIRMED
+  h14 pages       gold C got U
+  h15 limits      gold C got U
+  h16 deliverable gold U got M
+  h16 pages       gold C got U
+  h16 features    gold C got M
+  h16 content     gold U got M
+  h16 deadline    gold U got M
+  h16 limits      gold U got M
+  h17 deliverable gold C got M
+  h17 features    gold C got M
+  h17 deadline    gold U got M
+  h17 approver    gold C got M
+  h18 deliverable gold C got M
+  h18 look        gold U got M
+  h18 approver    gold U got M
+  h19 content     gold C got U
+  h19 done        gold C got U
+  h20 features    gold U got C   <- WRONGLY CONFIRMED
+  h20 approver    gold U got M

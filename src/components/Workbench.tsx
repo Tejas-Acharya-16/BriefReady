@@ -17,7 +17,7 @@ import { BriefPane } from "./BriefPane";
 import { ChecklistPane, QuestionsPane } from "./ListPanes";
 import { RequestPane } from "./RequestPane";
 import { ChangesPane, ConflictsPane, RepliesPane } from "./ThreadPanes";
-import { Button, Chip, useCopy } from "./ui";
+import { Button, Chip, useCopy, ScriptNote } from "./ui";
 
 type Mode = "smart" | "rules";
 type Smart =
@@ -302,27 +302,28 @@ export function Workbench() {
           <span className="text-[17px] font-semibold tracking-tight">BriefReady</span>
         </div>
         <nav className="flex items-center gap-3 text-sm">
-          <fieldset className="flex rounded-md border border-line bg-paper p-0.5" aria-label="Analysis mode">
-            <legend className="sr-only">Analysis mode</legend>
-            <button
-              type="button"
-              onClick={() => setMode("smart")}
-              disabled={llmReady !== true}
-              aria-pressed={mode === "smart"}
-              title={llmReady === true ? "Rules plus an AI model, every line still checked in code" : "No AI key is set on this deployment"}
-              className={`rounded px-2.5 py-1 text-[13px] ${mode === "smart" ? "bg-ink text-white" : "text-mute"} disabled:cursor-not-allowed disabled:opacity-50`}
-            >
-              Smart
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("rules")}
-              aria-pressed={mode === "rules"}
-              className={`rounded px-2.5 py-1 text-[13px] ${mode === "rules" ? "bg-ink text-white" : "text-mute"}`}
-            >
-              Rules only
-            </button>
-          </fieldset>
+          {llmReady && (
+            <fieldset className="flex rounded-md border border-line bg-paper p-0.5" aria-label="Analysis mode">
+              <legend className="sr-only">Analysis mode</legend>
+              <button
+                type="button"
+                onClick={() => setMode("smart")}
+                aria-pressed={mode === "smart"}
+                title="Rules plus an AI model, every line still checked in code"
+                className={`rounded px-2.5 py-1 text-[13px] ${mode === "smart" ? "bg-ink text-white" : "text-mute"}`}
+              >
+                Smart
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("rules")}
+                aria-pressed={mode === "rules"}
+                className={`rounded px-2.5 py-1 text-[13px] ${mode === "rules" ? "bg-ink text-white" : "text-mute"}`}
+              >
+                Rules only
+              </button>
+            </fieldset>
+          )}
           <span className="hidden items-center gap-2 text-[12px] text-mute sm:flex" role="status" data-testid="save-note">
             {saveNote === "off" ? "Saving is off in this browser" : saveNote === "cleared" ? "Saved data cleared" : "Saved in this browser only"}
           </span>
@@ -349,7 +350,7 @@ export function Workbench() {
       <div className="no-print mt-5 max-w-[68ch]">
         <h1 className="text-[28px] font-semibold leading-tight tracking-tight sm:text-[34px]">A vague request goes in. A brief you can check comes out.</h1>
         <p className="mt-2 text-mute">
-          Every line in the brief is the client's own words, quoted. Whatever is vague stays marked as unclear, and whatever was never said becomes a question. {mode === "rules" ? "Rules-only mode runs entirely in your browser." : "Smart mode adds an AI model, but code still checks every line."}
+          Every line in the brief is the client's own words, quoted. Whatever is vague stays marked as unclear, and whatever was never said becomes a question. {mode === "rules" ? "It all runs in your browser." : "Smart mode adds an AI model, but code still checks every line."}
         </p>
       </div>
 
@@ -385,9 +386,9 @@ export function Workbench() {
 
       <ol className="no-print mt-4 hidden gap-px overflow-hidden rounded-lg border border-line bg-line text-[13px] sm:grid sm:grid-cols-4" aria-label="How a line gets into the brief">
         {[
-          ["Paste", "Emails and phone numbers are hidden before any AI model sees them."],
-          ["Propose", "Rules find lines. In Smart mode an AI model proposes more."],
-          ["Check", "Four checks in code decide what stays. The model never decides."],
+          ["Paste", llmReady ? "Emails and phone numbers are hidden before any AI model sees them." : "The client's message stays in your browser."],
+          ["Propose", llmReady ? "Rules find lines. In Smart mode an AI model proposes more." : "Rules pick out the lines that matter."],
+          ["Check", "Four checks in code decide what stays."],
           ["Brief", "Confirmed, Unclear, Missing, a checklist and questions. Edit it, copy it."],
         ].map(([t, d]) => (
           <li key={t} className="bg-paper px-3 py-2.5">
@@ -428,6 +429,7 @@ export function Workbench() {
             </p>
           )}
           <RequestPane text={text} onText={changeText} onReplace={replaceRequest} lines={requestLines} activeId={activeId} onActive={setActiveId} editing={editing} onEditing={setEditing} />
+          <ScriptNote text={text} />
           <div className="flex flex-wrap items-center gap-3">
             {mode === "smart" ? (
               <Button variant="primary" disabled={!canSmart || smart.status === "running"} onClick={runSmart}>

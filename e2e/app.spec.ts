@@ -128,8 +128,12 @@ test.describe("Smart mode (model mocked at the network edge)", () => {
     await expect(page.getByTestId("counts")).toContainText("confirmed");
   });
 
-  test("Smart is disabled and says why when no key is set", async ({ page }) => {
+  test("with no key set, the screen does not offer or mention Smart mode", async ({ page }) => {
+    const health = page.waitForResponse("**/api/health");
     await page.goto("/");
-    await expect(page.getByRole("button", { name: "Smart" })).toBeDisabled();
+    await health;
+    await expect(page.getByTestId("counts")).toContainText("confirmed");
+    await expect(page.getByRole("group", { name: "Analysis mode" })).toHaveCount(0);
+    await expect(page.getByText(/smart mode|AI model/i)).toHaveCount(0);
   });
 });

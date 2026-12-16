@@ -192,3 +192,19 @@ describe("editable document", () => {
     expect(m.split("\n").filter((x) => /^\d\. /.test(x)).length).toBe(doc.questions.length);
   });
 });
+
+describe("festival and season deadlines", () => {
+  const deadline = (t: string) => analyze(`We need a website for our shop. ${t}`).brief.lines.filter((l) => l.decision === "deadline");
+  it.each([
+    "I want it before Gudi Padwa.",
+    "It should be ready before Ganesh Chaturthi.",
+    "Diwali tak chahiye.",
+    "Navratri se pehle chahiye.",
+    "We want the site live before the wedding season.",
+  ])("a deadline with no date is Unclear, never Missing or Confirmed: %s", (t) => {
+    expect(deadline(t).map((l) => l.outcome)).toEqual(["unclear"]);
+  });
+  it.each(["It is for our Diwali sale.", "We sell Ganpati idols and Holi colours.", "Budget 50k tak."])("a festival or an amount alone is not a deadline: %s", (t) => {
+    expect(deadline(t)).toEqual([]);
+  });
+});

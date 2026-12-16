@@ -154,7 +154,7 @@ const slides = [
         panel(452, "Contradictions caught", "of 12, and no false alarms", 3, 5, 12, C.accent, 4) +
         panel(848, "Injection attacks stopped", "of 5 hidden instructions", 4, 5, 5, C.accent, 5) +
         at(56, 524, 574, 96, "fact", `<b>95 of 106</b><span>Confirmed lines match on 45 real job posts. AI-drafted labels. ${tag("MEASURED")}</span>`) +
-        at(650, 524, 574, 96, "fact", `<b>163 + 45</b><span>unit tests, and browser tests in three engines, all pass. ${tag("MEASURED")}</span>`)
+        at(650, 524, 574, 96, "fact", `<b>173 + 46</b><span>unit tests, and browser tests in three engines, all pass. ${tag("MEASURED")}</span>`)
       );
     })(),
   },

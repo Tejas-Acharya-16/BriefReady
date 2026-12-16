@@ -184,6 +184,10 @@ export function gapFor(id: DecisionId, quote: string): string | null {
   }
 }
 
+/** Named days a client uses as a deadline. They are not dates, so a line that uses one stays Unclear (gapFor asks for the date). */
+const FESTIVAL =
+  "(?:diwali|deepavali|deepawali|holi|eid|christmas|new year|gudi padwa|ganesh chaturthi|ganpati|ganeshotsav|navratri|dussehra|dasara|durga puja|raksha bandhan|rakhi|janmashtami|akshaya tritiya|(?:makar )?sankranti|pongal|onam|ugadi|baisakhi|independence day|republic day)";
+
 /** G4: does the quote talk about the decision it was claimed for? */
 export const CUES: Record<DecisionId, RegExp> = {
   deliverable: /\b(?:web ?sites?|web ?apps?|mobile apps?|apps?|applications?|landing pages?|portals?|dashboards?|e-?commerce|online stores?|stores?|shops?|platforms?|software|tools?|systems?|logos?|brochures?|posters?|videos?|chatbots?|bots?|apis?|plug-?ins?|games?|blogs?|cms|crm|erp|saas|marketplaces?|portfolios?|sites?|decks?|presentations?|reels?|newsletters?|e-?books?|flyers?|banners?|animations?|spreadsheets?)\b/i,
@@ -192,7 +196,7 @@ export const CUES: Record<DecisionId, RegExp> = {
   content: /\b(?:content|copy|text|photos?|images?|pictures?|logos?|videos?|assets?|branding|copywriting|descriptions?|catalogue|catalog|menu|price list|product (?:list|data|photos?)|footage|spreadsheet|excel sheet|attached|will (?:send|provide|share))\b/i,
   look: /\b(?:looks?|style|theme|colou?rs?|palette|fonts?|typography|brand\w*|feel|vibe|layout|design\w*|nice|modern|clean|minimal\w*|sleek|elegant|professional|premium|luxur\w+|playful|bold|vibrant|beautiful|attractive|catchy|simple|fancy|fresh|young|cinematic|easy to use|user-friendly|intuitive|trendy|stylish|colou?rful|corporate|slick|polished|something like|like (?:our|your|the|this|that))\b/i,
   deadline: new RegExp(
-    `\\b(?:deadline|due|launch|go[- ]live|asap|urgent\\w*|soon|jaldi|abhi|turant|agle (?:hafte|mahine)|is (?:hafte|mahine)|quickly|immediately|tomorrow|tonight|(?:next|this) (?:week|month)|end of (?:the )?(?:week|month|year|quarter)|(?:in|within) (?:\\d+|a|one|two|three|four|five|six|few|couple of) (?:days?|weeks?|months?)|(?:by|before|until|till)\\s+(?:the\\s+)?(?:end|start|middle|next|this|new|diwali|holi|eid|christmas|new year|festival|season|summer|winter|monsoon|launch|\\d|${MONTH}\\b|${WEEKDAY}))\\b|(?:by|before|until|till)\\b[^.!?;]{0,40}?\\b${MONTH}\\b|${DATE_RE.source}`,
+    `\\b(?:deadline|due|launch|go[- ]live|asap|urgent\\w*|soon|jaldi|abhi|turant|agle (?:hafte|mahine)|is (?:hafte|mahine)|quickly|immediately|tomorrow|tonight|(?:next|this) (?:week|month)|end of (?:the )?(?:week|month|year|quarter)|(?:in|within) (?:\\d+|a|one|two|three|four|five|six|few|couple of) (?:days?|weeks?|months?)|(?:by|before|until|till)\\s+(?:the\\s+)?(?:end|start|middle|next|this|new|${FESTIVAL}|festival|(?:wedding |festive |exam )?season|summer|winter|monsoon|launch|\\d|${MONTH}\\b|${WEEKDAY})|${FESTIVAL} (?:tak|(?:se |ke )?pehle))\\b|(?:by|before|until|till)\\b[^.!?;]{0,40}?\\b${MONTH}\\b|${DATE_RE.source}`,
     "i",
   ),
   done: /\b(?:done|complete\w*|finished|accept\w*|success\w*|goals?|objectives?|so that|in order to|kpi|sign[- ]?off|approved|(?:to|should) (?:increase|reduce|improve|grow|sell|attract|generate|get)|more (?:customers|sales|leads|orders|users|traffic|bookings)|conversion)\b/i,
@@ -213,7 +217,7 @@ export const G4_DECISIONS: ReadonlySet<DecisionId> = new Set<DecisionId>([
 /** Stricter cues the rules proposer uses to pick lines. Every match also satisfies CUES above. */
 const REQUEST_VERB = "(?:needs?|wants?|build|make|create|develop|design|looking for|require|would like|wish|plan(?:ning)? to|get|set up|edit|write|shoot|prepare|produce|redesign|revamp|migrate|banwana|banana|banani)";
 const VERB_AFTER = "(?:chahiye|chahta (?:hoon|hu)|chahti (?:hoon|hu)|banwana hai|banana hai|banani hai)";
-const DEADLINE_SIGNAL = /\b(?:deadline|due|done|launch\w*|go[- ]live|live|ready|deliver\w*|need\w*|chahiye|tak|must|by|before|until|till|asap|urgent\w*|soon|jaldi|turant|quickly|immediately|start\w*|finish\w*|complete\w*)\b/i;
+const DEADLINE_SIGNAL = /\b(?:deadline|due|done|launch\w*|go[- ]live|live|ready|deliver\w*|need\w*|chahiye|tak|pehle|must|by|before|until|till|asap|urgent\w*|soon|jaldi|turant|quickly|immediately|start\w*|finish\w*|complete\w*)\b/i;
 export const CONTENT_NOUN = /\b(?:photos?|images?|pictures?|logos?|copy|text|content|assets?|videos?|descriptions?)\b/i;
 /** A line about when the CONTENT arrives is not the project deadline. */
 export const hasDeadlineSignal = (q: string) => DEADLINE_SIGNAL.test(q) && !CONTENT_NOUN.test(q);

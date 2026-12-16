@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clauses, locateQuote, normalizeWithMap, numericTokens } from "@/core/text";
+import { clauses, locateQuote, normalizeWithMap, numericTokens, unreadableScript } from "@/core/text";
 
 describe("locateQuote (G1 helper)", () => {
   const t = "We need it by 15th January. Budget is Rs. 50,000 — max.";
@@ -79,5 +79,14 @@ describe("clauses", () => {
   it("offsets point into the original text", () => {
     const t = "  Hello there. Next one";
     for (const c of clauses(t)) expect(t.slice(c.start, c.end)).toBe(c.text);
+  });
+});
+
+describe("unreadableScript", () => {
+  it("is true for scripts the rules have no words for", () => {
+    for (const t of ["मुझे एक वेबसाइट चाहिए", "5 pages, मला वेबसाइट पाहिजे", "ನನಗೆ ವೆಬ್‌ಸೈಟ್ ಬೇಕು"]) expect(unreadableScript(t)).toBe(true);
+  });
+  it("is false for English, Hinglish, accents, currency and emoji", () => {
+    for (const t of ["", "bhai website chahiye, 50k tak", "Café menu, ₹50,000 🎂 5 µm", "𝗕𝗼𝗹𝗱 text"]) expect(unreadableScript(t)).toBe(false);
   });
 });

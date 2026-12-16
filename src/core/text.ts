@@ -167,3 +167,6 @@ export function clauses(text: string): Clause[] {
   push(text.length);
   return out;
 }
+
+/** True when the text has letters outside the Latin script (Greek is let through for µ). The rules know English and Roman-script Hinglish only. */
+export const unreadableScript = (t: string) => /(?![\p{Script=Latin}\p{Script=Greek}\p{Script=Common}])\p{L}/u.test(t);

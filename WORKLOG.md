@@ -15,6 +15,14 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 6 | Docs, PDF, freeze | done; Tejas tags `r3-final` on main |
 
 ## LOG (newest first)
+### Wed 16 Dec 2026 20:27 IST, four gaps found by using the live site like a judge
+- Approved by the builder after the freeze ("Fix all four"), because the organisers' rules count a half-working feature against us.
+- Fixed: festival deadlines shown as Missing; no reason given for text in Hindi script; a greyed-out Smart switch on the live site; old clone numbers in the README. Details and before/after scores: TESTING.md, "Used like a judge".
+- Gates: typecheck clean; 173 unit (10 new, 7 of them failed before the fix); build; 46 e2e in Chrome, Firefox and WebKit; eval and real-posts scoring identical; accessibility audit 0 failures on 8 screens.
+- One e2e test changed on purpose: it expected the Smart switch to be shown disabled, and now expects no switch.
+- PDF rebuilt: only the test counts on slide 8 changed (173 + 46).
+- Open: the Round 2 form must be checked for improvement 3 (change check, or the reliability report the README named until 7 Dec 23:22 IST).
+
 ### Wed 16 Dec 2026 19:17 IST, PDF redrawn, one privacy line corrected
 - 10 slides, a drawing or a real screenshot on each: 46 to 100 words, type 16 px or larger. scripts/build-pdf.mjs now fails if a slide breaks those limits or something leaves the page.
 - New numbers on slide 7 are sums of the saved rows in eval/results/latest-all.txt (DEV + HELD-OUT + FRESH): 245 made-up lines, Confirmed 245 / 172 / 39 / 23 / 0 / 0.

@@ -166,3 +166,11 @@ test.describe("saved data", () => {
     await expect(page.getByRole("button", { name: "Add reply to the brief" })).toBeDisabled();
   });
 });
+
+test("a request in Hindi script says it cannot be read; Hinglish does not", async ({ page }) => {
+  await page.goto("/");
+  await pasteOwn(page, "मुझे एक वेबसाइट चाहिए, पाँच पेज, बजट पचास हज़ार");
+  await expect(page.getByTestId("script-note")).toContainText("cannot read");
+  await page.getByRole("textbox", { name: /Paste the client's request/ }).fill("bhai website chahiye, 5 pages, 50k tak");
+  await expect(page.getByTestId("script-note")).toHaveCount(0);
+});
